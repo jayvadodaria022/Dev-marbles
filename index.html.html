@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1e293b" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="DEV MARBLES" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231e293b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%23f59e0b' stroke-width='16'/%3E%3Ctext x='256' y='275' font-family='Arial,sans-serif' font-size='190' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EDM%3C/text%3E%3Ctext x='256' y='390' font-family='Arial,sans-serif' font-size='54' font-weight='700' fill='%23f59e0b' text-anchor='middle' letter-spacing='4'%3EDEV MARBLES%3C/text%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231e293b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%23f59e0b' stroke-width='16'/%3E%3Ctext x='256' y='275' font-family='Arial,sans-serif' font-size='190' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EDM%3C/text%3E%3Ctext x='256' y='390' font-family='Arial,sans-serif' font-size='54' font-weight='700' fill='%23f59e0b' text-anchor='middle' letter-spacing='4'%3EDEV MARBLES%3C/text%3E%3C/svg%3E" />
+<link id="pwaManifestLink" rel="manifest" />
+<title>DEV MARBLES - Veraval | ESTIMATE</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans Gujarati', 'Shruti', 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    color: #111;
+    padding: 16px;
+  }
+
+  /* Control Toolbar (Screen Only) */
+  .toolbar {
+    max-width: 210mm;
+    margin: 0 auto 14px auto;
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .gst-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #334155;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #475569;
+    user-select: none;
+  }
+
+  .gst-toggle-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #22c55e;
+    cursor: pointer;
+  }
+
+  .btn {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .btn-secondary { background: #475569; color: #fff; }
+  .btn-secondary:hover { background: #334155; }
+  .btn-success { background: #16a34a; color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
+
+  /* A4 Sheet Container */
+  .invoice-sheet {
+    width: 194mm;
+    min-height: 278mm;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  /* Header Section */
+  .header-box {
+    text-align: center;
+    border-bottom: 1.5px solid #000;
+    padding: 10px 12px 8px 12px;
+    background: #f8fafc;
+  }
+
+  .company-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #000;
+    line-height: 1.2;
+  }
+
+  .company-city {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    margin-top: 2px;
+  }
+
+  .doc-title-bar {
+    border-top: 1.5px solid #000;
+    border-bottom: 1.5px solid #000;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 0;
+    background: #e2e8f0;
+  }
+
+  /* Meta Details Grid */
+  .meta-box {
+    border-bottom: 1.5px solid #000;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .meta-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .meta-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-label {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .meta-input {
+    border: none;
+    border-bottom: 1px dashed #666;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #000;
+    padding: 2px 4px;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .meta-input:focus {
+    background: #fef9c3;
+    border-bottom: 1px solid #000;
+  }
+
+  .meta-row-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .meta-row-sub .meta-input {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Main Table */
+  .table-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  table.bill-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+  }
+
+  table.bill-table th,
+  table.bill-table td {
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #888;
+    padding: 4px 3px;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+
+  table.bill-table th:last-child,
+  table.bill-table td:last-child {
+    border-right: none;
+  }
+
+  table.bill-table thead th {
+    background: #e2e8f0;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 1.5px solid #000;
+    font-size: 10.5px;
+    padding: 5px 2px;
+  }
+
+  .sub-th th {
+    background: #f1f5f9 !important;
+    font-size: 9.5px !important;
+    padding: 3px 2px !important;
+  }
+
+  /* Inline Add Row Bar right below the rows (Screen Only) */
+  .inline-add-bar {
+    padding: 7px 10px;
+    background: #f8fafc;
+    border-bottom: 1px dashed #94a3b8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .inline-add-btn {
+    border: 1px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 5px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+    font-family: inherit;
+  }
+
+  .inline-add-btn:hover {
+    background: #2563eb;
+    color: #fff;
+  }
+
+  .inline-add-btn.granite-btn {
+    border-color: #059669;
+    background: #ecfdf5;
+    color: #047857;
+  }
+
+  .inline-add-btn.granite-btn:hover {
+    background: #059669;
+    color: #fff;
+  }
+
+  .inline-add-btn.run-btn {
+    border-color: #d97706;
+    background: #fffbeb;
+    color: #b45309;
+  }
+
+  .inline-add-btn.run-btn:hover {
+    background: #d97706;
+    color: #fff;
+  }
+
+  /* Inputs inside Table */
+  select.cell-select,
+  input.cell-input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    padding: 2px 3px;
+    font-size: 11px;
+    font-family: inherit;
+    color: #000;
+    background: #fff;
+  }
+
+  select.cell-select:focus,
+  input.cell-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .granite-input {
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+
+  .size-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .size-inputs input {
+    width: 44%;
+    text-align: center;
+    padding: 2px 1px;
+  }
+
+  .qty-edit-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  .qty-edit-wrap input {
+    width: 64%;
+    text-align: right;
+    font-weight: 700;
+    padding: 2px 2px;
+  }
+
+  .qty-unit-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  .num-input {
+    text-align: right;
+  }
+
+  .center-input {
+    text-align: center;
+  }
+
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .font-bold { font-weight: 700; }
+
+  .del-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 10px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .del-btn:hover { background: #fecaca; }
+
+  /* Main Table Footer Subtotal & Grand Summary Rows */
+  table.bill-table tfoot tr.cat-subtotal-row td {
+    background: #f8fafc;
+    font-weight: 700;
+    font-size: 10.5px;
+    border-top: 1px solid #475569;
+    border-bottom: 1px solid #475569;
+    padding: 4px 3px;
+  }
+  table.bill-table tfoot tr.main-total-row td {
+    background: #e2e8f0;
+    font-weight: 800;
+    font-size: 11px;
+    border-top: 1.5px solid #000;
+    border-bottom: 1.5px solid #000;
+    padding: 5px 3px;
+  }
+
+  /* Totals & Footer Section */
+  .bottom-section {
+    border-top: 1.5px solid #000;
+    break-inside: avoid;
+  }
+
+  .totals-grid {
+    display: flex;
+    width: 100%;
+    border-bottom: 1.5px solid #000;
+  }
+
+  .words-box {
+    width: 54%;
+    border-right: 1.5px solid #000;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+
+  .words-line {
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .words-label {
+    font-weight: 700;
+    text-decoration: underline;
+    margin-right: 4px;
+  }
+
+  .tax-summary-box {
+    width: 46%;
+  }
+
+  table.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  table.summary-table td {
+    padding: 5px 7px;
+    border-bottom: 1px solid #000;
+    height: 27px;
+  }
+
+  table.summary-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.summary-table td.label-col {
+    font-weight: 700;
+    border-right: 1px solid #000;
+    background: #f8fafc;
+    width: 64%;
+  }
+
+  table.summary-table td.val-col {
+    text-align: right;
+    font-weight: 700;
+    width: 36%;
+  }
+
+  .pct-badge {
+    font-weight: 800;
+    color: #000;
+    margin-left: 3px;
+  }
+
+  .overall-gst-input {
+    width: 52px;
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    padding: 2px 4px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 11.5px;
+    margin-left: 4px;
+    font-family: inherit;
+  }
+
+  .grand-total-row td {
+    background: #e2e8f0 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+  }
+
+  .sign-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 26px 14px 10px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .sign-box {
+    text-align: center;
+    min-width: 150px;
+  }
+
+  .sign-line {
+    border-top: 1px solid #000;
+    padding-top: 3px;
+  }
+
+  /* Mode Visibility Controls */
+  .print-only {
+    display: none !important;
+  }
+
+  /* When Row-Wise GST Mode is OFF (unchecked) */
+  body.flat-gst-mode .row-gst-col {
+    display: none !important;
+  }
+
+  @media print {
+    html, body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100%;
+    }
+    .no-print,
+    .screen-only,
+    .hide-on-print {
+      display: none !important;
+    }
+    body.row-gst-mode th.print-only.row-gst-col,
+    body.row-gst-mode td.print-only.row-gst-col {
+      display: table-cell !important;
+    }
+    body.row-gst-mode tr.print-only.row-gst-col {
+      display: table-row !important;
+    }
+    body.flat-gst-mode .row-gst-col {
+      display: none !important;
+    }
+    span.print-only {
+      display: inline !important;
+    }
+    .invoice-sheet {
+      width: 194mm !important;
+      height: 280mm !important;
+      min-height: 280mm !important;
+      max-height: 280mm !important;
+      border: 2px solid #000 !important;
+      box-shadow: none !important;
+      margin: 0 auto !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      overflow: hidden !important;
+    }
+    .header-box, .doc-title-bar, .meta-box, .bottom-section {
+      break-inside: avoid !important;
+    }
+    .meta-input {
+      border-bottom: none !important;
+      padding: 0 !important;
+    }
+    table.bill-table th,
+    table.bill-table td {
+      padding: 4px 3px !important;
+      font-size: 10.5px !important;
+    }
+    table.bill-table td {
+      border-bottom: 1px solid #bbb !important;
+    }
+  }
+</style>
+</head>
+<body class="row-gst-mode">
+
+  <!-- Top Controls (Hidden in Print / PDF) -->
+  <div class="toolbar no-print">
+    <div class="toolbar-group">
+      <label class="gst-toggle-label" title="Checked = Item-wise GST | Unchecked = Non-GST / Bottom GST">
+        <input type="checkbox" id="rowGstToggle" checked onchange="toggleGstMode()" />
+        <span data-en="Item-Wise GST" data-gu="આઈટમ વાઈઝ જીએસટી">Item-Wise GST</span>
+      </label>
+      <label class="gst-toggle-label" style="background:#0f766e; border-color:#14b8a6;" title="Click = Pura Bill Gujarati mein | Unclick = Pura Bill English mein">
+        <input type="checkbox" id="gujBillToggle" onchange="toggleLanguageMode()" />
+        <span>ગુજરાતી બિલ (Gujarati)</span>
+      </label>
+      <button class="btn btn-secondary" onclick="clearAllRows()" data-en="Clear All" data-gu="બધું સાફ કરો">Clear All</button>
+    </div>
+    <div class="toolbar-group">
+      <button class="btn btn-success" onclick="downloadHTML()" data-en="Download App (.html)" data-gu="એપ ડાઉનલોડ (.html)">Download App (.html)</button>
+      <button class="btn btn-danger" onclick="prepareAndPrint()" data-en="Print / Save PDF" data-gu="પ્રિન્ટ / PDF સેવ">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- Printable A4 Invoice Sheet -->
+  <div class="invoice-sheet" id="invoiceSheet">
+    <div>
+      <!-- Company Header -->
+      <div class="header-box">
+        <div class="company-name" data-en="DEV MARBLES" data-gu="દેવ માર્બલ્સ">DEV MARBLES</div>
+        <div class="company-city" data-en="Veraval" data-gu="વેરાવળ">Veraval</div>
+      </div>
+
+      <!-- Document Title -->
+      <div class="doc-title-bar" data-en="ESTIMATE" data-gu="એસ્ટીમેટ">ESTIMATE</div>
+
+      <!-- Invoice Details -->
+      <div class="meta-box">
+        <div class="meta-row-top">
+          <div class="meta-field">
+            <span class="meta-label" data-en="Invoice No. :" data-gu="બિલ નં. :">Invoice No. :</span>
+            <input type="text" id="invNo" class="meta-input no-print" value="EST-001" style="width:120px;" oninput="onDigitFieldInput(this); syncMeta();" />
+            <span class="print-only font-bold" id="p_invNo">EST-001</span>
+          </div>
+          <div class="meta-field">
+            <span class="meta-label" data-en="Date :" data-gu="તારીખ :">Date :</span>
+            <input type="text" id="invDate" class="meta-input no-print" style="width:110px; text-align:right;" oninput="onDigitFieldInput(this); syncMeta();" />
+            <span class="print-only font-bold" id="p_invDate"></span>
+          </div>
+        </div>
+        <div class="meta-row-sub">
+          <div class="meta-field">
+            <span class="meta-label" data-en="Name :" data-gu="નામ :">Name :</span>
+            <input type="text" id="custName" class="meta-input no-print text-translit" placeholder="Customer / Party Name" data-ph-en="Customer / Party Name" data-ph-gu="ગ્રાહકનું નામ લખો..." oninput="onTextFieldInput(this); syncMeta();" onblur="onTextFieldBlur(this); syncMeta();" />
+            <span class="print-only font-bold" id="p_custName"></span>
+          </div>
+          <div class="meta-field">
+            <span class="meta-label" data-en="City :" data-gu="શહેર :">City :</span>
+            <input type="text" id="custCity" class="meta-input no-print text-translit" placeholder="City" data-ph-en="City" data-ph-gu="શહેરનું નામ લખો..." oninput="onTextFieldInput(this); syncMeta();" onblur="onTextFieldBlur(this); syncMeta();" />
+            <span class="print-only font-bold" id="p_custCity"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Items Table -->
+      <div class="table-wrap">
+        <table class="bill-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 5%;" data-en-html="Sr.<br>No." data-gu-html="ક્રમ">Sr.<br>No.</th>
+              <th rowspan="2" style="width: 21%;" data-en="Particulars" data-gu="વિગત">Particulars</th>
+              <th rowspan="2" style="width: 14%;" data-en="Size (Inch)" data-gu="સાઈઝ (ઇંચ)">Size (Inch)</th>
+              <th rowspan="2" style="width: 6%;" data-en="Pcs." data-gu="નંગ">Pcs.</th>
+              <th rowspan="2" style="width: 11%;" data-en="Qty." data-gu="માપ">Qty.</th>
+              <th rowspan="2" style="width: 9%;" data-en="Rate" data-gu="ભાવ">Rate</th>
+              <th rowspan="2" style="width: 11%;" data-en="Amount" data-gu="રકમ">Amount</th>
+
+              <!-- SCREEN ONLY (Row-Wise GST Mode): Single GST % Column -->
+              <th rowspan="2" class="screen-only row-gst-col" style="width: 8%;" data-en="GST %" data-gu="જીએસટી %">GST %</th>
+              <th rowspan="2" class="screen-only row-gst-col" style="width: 11%;" data-en-html="GST<br>Amount" data-gu-html="જીએસટી<br>રકમ">GST<br>Amount</th>
+
+              <!-- PRINT / PDF ONLY (Row-Wise GST Mode): Split SGST & CGST Columns -->
+              <th colspan="2" class="print-only row-gst-col" style="width: 11.5%;" data-en="SGST" data-gu="એસજીએસટી">SGST</th>
+              <th colspan="2" class="print-only row-gst-col" style="width: 11.5%;" data-en="CGST" data-gu="સીજીએસટી">CGST</th>
+
+              <th rowspan="2" class="screen-only" style="width: 4%;">X</th>
+            </tr>
+            <tr class="sub-th print-only row-gst-col">
+              <th style="width: 4.5%;" data-en="Rate%" data-gu="દર%">Rate%</th>
+              <th style="width: 7%;" data-en="Amount" data-gu="રકમ">Amount</th>
+              <th style="width: 4.5%;" data-en="Rate%" data-gu="દર%">Rate%</th>
+              <th style="width: 7%;" data-en="Amount" data-gu="રકમ">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody">
+            <!-- Dynamic rows injected here -->
+          </tbody>
+          <tfoot id="itemsFoot">
+            <!-- Category subtotals & overall total row injected here -->
+          </tfoot>
+        </table>
+
+        <!-- Direct Add Row Buttons right under the last row (Hidden in Print/PDF) -->
+        <div class="inline-add-bar no-print">
+          <button class="inline-add-btn" onclick="addRow('MARBLE', true)" data-en="+ Marble" data-gu="+ માર્બલ">+ Marble</button>
+          <button class="inline-add-btn granite-btn" onclick="addRow('GRANITE', true)" data-en="+ Granite" data-gu="+ ગ્રેનાઈટ">+ Granite</button>
+          <button class="inline-add-btn" onclick="addRow('KOTA STONE', true)" data-en="+ Kota Stone" data-gu="+ કોટા સ્ટોન">+ Kota Stone</button>
+          <button class="inline-add-btn run-btn" onclick="addRow('DHAAR POLISHING', true)" data-en="+ Dhaar Polishing" data-gu="+ ધાર પોલિશિંગ">+ Dhaar Polishing</button>
+          <button class="inline-add-btn run-btn" onclick="addRow('MOLDING', true)" data-en="+ Molding" data-gu="+ મોલ્ડિંગ">+ Molding</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Summary & Footer -->
+    <div class="bottom-section">
+      <div class="totals-grid">
+        <div class="words-box">
+          <div class="words-line">
+            <span class="words-label" data-en="In Words :" data-gu="અંકે રૂપિયા :">In Words :</span>
+            <span id="amountInWords"></span>
+          </div>
+        </div>
+        <div class="tax-summary-box">
+          <table class="summary-table">
+            <tr id="beforeTaxRow">
+              <td class="label-col" data-en="Total Before Tax" data-gu="ટેક્સ પહેલા કુલ">Total Before Tax</td>
+              <td class="val-col" id="totTaxable"></td>
+            </tr>
+
+            <!-- ROW-WISE MODE: Screen single GST total -->
+            <tr class="screen-only row-gst-col">
+              <td class="label-col" data-en="Add : Total GST" data-gu="વત્તા : કુલ જીએસટી">Add : Total GST</td>
+              <td class="val-col" id="totGstScreen"></td>
+            </tr>
+
+            <!-- ROW-WISE MODE: Print/PDF half-half SGST & CGST totals with split % -->
+            <tr class="print-only row-gst-col">
+              <td class="label-col"><span data-en="Add : SGST" data-gu="વત્તા : એસજીએસટી">Add : SGST</span> <span class="pct-badge" id="sgstSummaryPct"></span></td>
+              <td class="val-col" id="totSgst"></td>
+            </tr>
+            <tr class="print-only row-gst-col">
+              <td class="label-col"><span data-en="Add : CGST" data-gu="વત્તા : સીજીએસટી">Add : CGST</span> <span class="pct-badge" id="cgstSummaryPct"></span></td>
+              <td class="val-col" id="totCgst"></td>
+            </tr>
+
+            <!-- FLAT MODE (Unchecked): Single GST box right before Total -->
+            <tr id="flatGstRow" style="display: none;">
+              <td class="label-col">
+                <span data-en="Add : GST" data-gu="વત્તા : જીએસટી">Add : GST</span>
+                <input type="text" inputmode="decimal" id="flatGstInput" class="overall-gst-input no-print num-field" placeholder="" oninput="onDigitFieldInput(this); recalcAll();" />
+                <span class="print-only" id="p_flatGstPct"></span>
+              </td>
+              <td class="val-col" id="flatGstAmt"></td>
+            </tr>
+
+            <tr class="grand-total-row">
+              <td class="label-col" data-en="Total Amount (Rs.)" data-gu="કુલ રકમ (રૂ.)">Total Amount (Rs.)</td>
+              <td class="val-col" id="grandTotal"></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="sign-footer">
+        <div class="sign-box">
+          <div class="sign-line" data-en="Receiver's Signature" data-gu="લેનારની સહી">Receiver's Signature</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="margin-bottom:24px;" data-en="For, DEV MARBLES" data-gu="માટે, દેવ માર્બલ્સ">For, DEV MARBLES</div>
+          <div class="sign-line" style="min-width:150px; text-align:center;" data-en="Authorized Signatory" data-gu="અધિકૃત સહી">Authorized Signatory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Dynamic PWA Manifest so "Add to Home Screen" creates a standalone app with DM icon
+  (function initPwaManifest() {
+    try {
+      const svgIcon = document.querySelector('link[rel="icon"]').href;
+      const manifest = {
+        name: "DEV MARBLES Billing",
+        short_name: "DEV MARBLES",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#eef1f5",
+        theme_color: "#1e293b",
+        icons: [
+          {
+            src: svgIcon,
+            sizes: "512x512",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(blob);
+      const linkEl = document.getElementById('pwaManifestLink');
+      if (linkEl) linkEl.href = manifestUrl;
+    } catch (e) {}
+  })();
+
+  // ============================================================
+  // GUJARATI / ENGLISH LANGUAGE & TRANSLITERATION ENGINE
+  // ============================================================
+  const GUJ_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+
+  function isGuj() {
+    const el = document.getElementById('gujBillToggle');
+    return !!(el && el.checked);
+  }
+
+  function toAsciiDigits(str) {
+    return String(str ?? '').replace(/[૦-૯]/g, ch => String(GUJ_DIGITS.indexOf(ch)));
+  }
+
+  function toGujDigits(str) {
+    return String(str ?? '').replace(/[0-9]/g, d => GUJ_DIGITS[parseInt(d, 10)]);
+  }
+
+  function fmtDigits(val) {
+    const str = String(val ?? '');
+    return isGuj() ? toGujDigits(str) : toAsciiDigits(str);
+  }
+
+  function parseNum(val) {
+    const cleaned = toAsciiDigits(val).replace(/[^0-9.-]/g, '');
+    const n = parseFloat(cleaned);
+    return isNaN(n) ? 0 : n;
+  }
+
+  // Common Gujarat Cities, Stone Names & Surnames Dictionary for accurate Gujarati output
+  const GUJ_WORD_DICT = {
+    'veraval': 'વેરાવળ', 'somnath': 'સોમનાથ', 'prabhas': 'પ્રભાસ', 'patan': 'પાટણ',
+    'junagadh': 'જૂનાગઢ', 'rajkot': 'રાજકોટ', 'ahmedabad': 'અમદાવાદ', 'surat': 'સુરત',
+    'vadodara': 'વડોદરા', 'baroda': 'બરોડા', 'jamnagar': 'જામનગર', 'bhavnagar': 'ભાવનગર',
+    'porbandar': 'પોરબંદર', 'kodinar': 'કોડીનાર', 'una': 'ઉના', 'talala': 'તાલાળા',
+    'keshod': 'કેશોદ', 'mangrol': 'માંગરોળ', 'sutrapada': 'સૂત્રાપાડા', 'maliya': 'માળીયા',
+    'vanthali': 'વંથલી', 'visavadar': 'વિસાવદર', 'amreli': 'અમરેલી', 'diu': 'દીવ',
+    'morbi': 'મોરબી', 'gondal': 'ગોંડલ', 'jetpur': 'જેતપુર', 'dhoraji': 'ધોરાજી',
+    'upleta': 'ઉપલેટા', 'dwarka': 'દ્વારકા', 'gir': 'ગીર', 'gujarat': 'ગુજરાત',
+    'black': 'બ્લેક', 'galaxy': 'ગેલેક્સી', 'white': 'વ્હાઈટ', 'green': 'ગ્રીન',
+    'red': 'રેડ', 'blue': 'બ્લુ', 'brown': 'બ્રાઉન', 'grey': 'ગ્રે', 'gray': 'ગ્રે',
+    'gold': 'ગોલ્ડ', 'golden': 'ગોલ્ડન', 'silver': 'સિલ્વર', 'pearl': 'પર્લ',
+    'crystal': 'ક્રિસ્ટલ', 'steel': 'સ્ટીલ', 'south': 'સાઉથ', 'north': 'નોર્થ',
+    'lakha': 'લાખા', 'rajasthan': 'રાજસ્થાન', 'telephone': 'ટેલિફોન', 'apple': 'એપલ',
+    'cherry': 'ચેરી', 'coffee': 'કોફી', 'tan': 'ટેન', 'tiger': 'ટાઈગર', 'skin': 'સ્કીન',
+    'ruby': 'રૂબી', 'emerald': 'એમરાલ્ડ', 'alaska': 'અલાસ્કા', 'italian': 'ઈટાલિયન',
+    'morwad': 'મોરવડ', 'makrana': 'મકરાણા', 'ambaji': 'અંબાજી', 'kota': 'કોટા',
+    'stone': 'સ્ટોન', 'marble': 'માર્બલ', 'granite': 'ગ્રેનાઈટ', 'tiles': 'ટાઈલ્સ',
+    'bhai': 'ભાઈ', 'ben': 'બેન', 'shree': 'શ્રી', 'shri': 'શ્રી', 'mr': 'શ્રી',
+    'patel': 'પટેલ', 'shah': 'શાહ', 'joshi': 'જોશી', 'mehta': 'મેહતા', 'desai': 'દેસાઈ',
+    'solanki': 'સોલંકી', 'parmar': 'પરમાર', 'jadeja': 'જાડેજા', 'gohil': 'ગોહિલ',
+    'rathod': 'રાઠોડ', 'zala': 'ઝાલા', 'barad': 'બારડ', 'chudasama': 'ચુડાસમા',
+    'vadodaria': 'વડોદરિયા', 'vadodariya': 'વડોદરિયા', 'valiya': 'વાળિયા', 'ahir': 'આહીર',
+    'bhatt': 'ભટ્ટ', 'trivedi': 'ત્રિવેદી', 'pandya': 'પંડ્યા', 'vyas': 'વ્યાસ',
+    'dev': 'દેવ', 'ram': 'રામ', 'krishna': 'કૃષ્ણ', 'jay': 'જય', 'nilesh': 'નિલેશ',
+    'nileshbhai': 'નિલેશભાઈ', 'ramesh': 'રમેશ', 'rameshbhai': 'રમેશભાઈ',
+    'suresh': 'સુરૈશ', 'sureshbhai': 'સુરેશભાઈ', 'mahesh': 'મહેશ', 'maheshbhai': 'મહેશભાઈ',
+    'rajesh': 'રાજેશ', 'rajeshbhai': 'રાજેશભાઈ', 'mukesh': 'મુકેશ', 'mukeshbhai': 'મુકેશભાઈ',
+    'dinesh': 'દિનેશ', 'dineshbhai': 'દિનેશભાઈ', 'harish': 'હરીશ', 'harishbhai': 'હરીશભાઈ',
+    'prakash': 'પ્રકાશ', 'prakashbhai': 'પ્રકાશભાઈ', 'ashok': 'અશોક', 'ashokbhai': 'અશોકભાઈ',
+    'vijay': 'વિજય', 'vijaybhai': 'વિજયભાઈ', 'sanjay': 'સંજય', 'sanjaybhai': 'સંજયભાઈ',
+    'manoj': 'મનોજ', 'manojbhai': 'મનોજભાઈ', 'kishor': 'કિશોર', 'kishorbhai': 'કિશોરભાઈ',
+    'kanti': 'કાંતિ', 'kantibhai': 'કાંતિભાઈ', 'bhavesh': 'ભાવેશ', 'bhaveshbhai': 'ભાવેશભાઈ',
+    'hitesh': 'હિતેશ', 'hiteshbhai': 'હિતેશભાઈ', 'paresh': 'પરેશ', 'pareshbhai': 'પરેશભાઈ',
+    'haresh': 'હરેશ', 'hareshbhai': 'હરેશભાઈ', 'bharat': 'ભરત', 'bharatbhai': 'ભરતભાઈ'
+  };
+
+  function transliterateWordToGuj(word) {
+    if (!word) return '';
+    // If word has no ASCII English letters, just convert any digits and return
+    if (!/[a-zA-Z]/.test(word)) return toGujDigits(word);
+
+    const lower = word.toLowerCase();
+    if (GUJ_WORD_DICT[lower]) return GUJ_WORD_DICT[lower];
+
+    // Check common suffix 'bhai' or 'ben'
+    if (lower.endsWith('bhai') && lower.length > 4) {
+      return transliterateWordToGuj(lower.slice(0, -4)) + 'ભાઈ';
+    }
+    if (lower.endsWith('ben') && lower.length > 3) {
+      return transliterateWordToGuj(lower.slice(0, -3)) + 'બેન';
+    }
+
+    const consonants = [
+      ['ksh', 'ક્ષ'], ['gny', 'જ્ઞ'], ['dny', 'જ્ઞ'], ['shr', 'શ્ર'], ['chh', 'છ'],
+      ['kh', 'ખ'], ['gh', 'ઘ'], ['ch', 'ચ'], ['jh', 'ઝ'], ['th', 'થ'], ['dh', 'ધ'],
+      ['ph', 'ફ'], ['bh', 'ભ'], ['sh', 'શ'], ['ng', 'ંગ'], ['gn', 'જ્ઞ'],
+      ['k', 'ક'], ['g', 'ગ'], ['c', 'ક'], ['j', 'જ'], ['t', 'ત'], ['d', 'દ'],
+      ['n', 'ન'], ['p', 'પ'], ['f', 'ફ'], ['b', 'બ'], ['m', 'મ'], ['y', 'ય'],
+      ['r', 'ર'], ['l', 'લ'], ['v', 'વ'], ['w', 'વ'], ['s', 'સ'], ['h', 'હ'],
+      ['z', 'ઝ'], ['q', 'ક'], ['x', 'ક્સ']
+    ];
+
+    const indepVowels = [
+      ['aa', 'આ'], ['ee', 'ઈ'], ['ii', 'ઈ'], ['oo', 'ઊ'], ['uu', 'ઊ'],
+      ['ai', 'ઐ'], ['au', 'ઔ'], ['ou', 'ઔ'], ['ei', 'ઐ'],
+      ['a', 'અ'], ['i', 'ઇ'], ['u', 'ઉ'], ['e', 'એ'], ['o', 'ઓ']
+    ];
+
+    const matras = [
+      ['aa', 'ા'], ['ee', 'ી'], ['ii', 'ી'], ['oo', 'ૂ'], ['uu', 'ૂ'],
+      ['ai', 'ૈ'], ['au', 'ૌ'], ['ou', 'ૌ'], ['ei', 'ૈ'],
+      ['a', ''], ['i', 'િ'], ['u', 'ુ'], ['e', 'ે'], ['o', 'ો']
+    ];
+
+    let out = '';
+    let i = 0;
+    const len = lower.length;
+
+    while (i < len) {
+      const ch = lower[i];
+      if (ch >= '0' && ch <= '9') {
+        out += GUJ_DIGITS[parseInt(ch, 10)];
+        i++;
+        continue;
+      }
+      if (ch < 'a' || ch > 'z') {
+        out += word[i];
+        i++;
+        continue;
+      }
+
+      // Check consonant match
+      let cMatch = null;
+      for (let k = 0; k < consonants.length; k++) {
+        if (lower.startsWith(consonants[k][0], i)) {
+          cMatch = consonants[k];
+          break;
+        }
+      }
+
+      if (cMatch) {
+        const cLen = cMatch[0].length;
+        i += cLen;
+
+        // Check following vowel matra
+        let mMatch = null;
+        for (let k = 0; k < matras.length; k++) {
+          if (lower.startsWith(matras[k][0], i)) {
+            mMatch = matras[k];
+            break;
+          }
+        }
+
+        if (mMatch) {
+          // If 'a' is at the very end of a word (like 'ramesha' -> 'રમેશા' vs 'patel' -> 'પટેલ'), treat final 'a' as 'ા'
+          if (mMatch[0] === 'a' && i + 1 === len) {
+            out += cMatch[1] + 'ા';
+          } else {
+            out += cMatch[1] + mMatch[1];
+          }
+          i += mMatch[0].length;
+        } else {
+          // No vowel after consonant
+          out += cMatch[1];
+          // If followed by another consonant (and not end of word), handle nasal 'n'/'m' as anusvara cleanly
+          if (i < len && lower[i] >= 'a' && lower[i] <= 'z') {
+            if (cMatch[0] === 'n' && out.length > 1) {
+              out = out.slice(0, -1) + 'ં';
+            }
+          }
+        }
+        continue;
+      }
+
+      // Check independent vowel
+      let vMatch = null;
+      for (let k = 0; k < indepVowels.length; k++) {
+        if (lower.startsWith(indepVowels[k][0], i)) {
+          vMatch = indepVowels[k];
+          break;
+        }
+      }
+      if (vMatch) {
+        out += vMatch[1];
+        i += vMatch[0].length;
+        continue;
+      }
+
+      out += word[i];
+      i++;
+    }
+
+    return out;
+  }
+
+  function enToGujText(text) {
+    if (!text) return '';
+    return String(text).replace(/[a-zA-Z0-9]+/g, token => transliterateWordToGuj(token));
+  }
+
+  // Item Type Labels (English & Gujarati)
+  const ITEM_LABELS = {
+    'MARBLE':          { en: 'MARBLE',          gu: 'માર્બલ' },
+    'GRANITE':         { en: 'GRANITE',         gu: 'ગ્રેનાઈટ' },
+    'KOTA STONE':      { en: 'KOTA STONE',      gu: 'કોટા સ્ટોન' },
+    'DHAAR POLISHING': { en: 'DHAAR POLISHING', gu: 'ધાર પોલિશિંગ' },
+    'MOLDING':         { en: 'MOLDING',         gu: 'મોલ્ડિંગ' }
+  };
+
+  function getItemLabel(type) {
+    const entry = ITEM_LABELS[type];
+    if (!entry) return type;
+    return isGuj() ? entry.gu : entry.en;
+  }
+
+  function getUnitLabel(unitCode) {
+    if (!isGuj()) return unitCode;
+    if (unitCode === 'SQF') return 'ચો.ફૂટ';
+    if (unitCode === 'R.FT') return 'ર.ફૂટ';
+    if (unitCode === 'FT') return 'ફૂટ';
+    return unitCode;
+  }
+
+  // Live digit conversion inside numeric inputs when Gujarati mode is ON
+  function onDigitFieldInput(inputEl) {
+    const start = inputEl.selectionStart;
+    const end = inputEl.selectionEnd;
+    const converted = isGuj() ? toGujDigits(inputEl.value) : toAsciiDigits(inputEl.value);
+    if (inputEl.value !== converted) {
+      inputEl.value = converted;
+      if (typeof start === 'number' && typeof inputEl.setSelectionRange === 'function') {
+        try { inputEl.setSelectionRange(start, end); } catch (e) {}
+      }
+    }
+  }
+
+  // Live word-by-word English -> Gujarati transliteration when user presses Space in Gujarati mode
+  function onTextFieldInput(inputEl) {
+    if (!isGuj()) {
+      inputEl.dataset.enVal = inputEl.value;
+      return;
+    }
+    const val = inputEl.value;
+    // Convert completed words right when user types a space
+    if (val.endsWith(' ') && /[a-zA-Z0-9]/.test(val)) {
+      const converted = enToGujText(val);
+      if (converted !== val) {
+        inputEl.value = converted;
+      }
+    }
+  }
+
+  function onTextFieldBlur(inputEl) {
+    if (!isGuj()) {
+      inputEl.dataset.enVal = inputEl.value;
+      return;
+    }
+    const val = inputEl.value;
+    if (/[a-zA-Z0-9]/.test(val)) {
+      if (!inputEl.dataset.enVal) {
+        inputEl.dataset.enVal = val;
+      }
+      inputEl.value = enToGujText(val);
+    }
+  }
+
+  function toggleLanguageMode() {
+    const guj = isGuj();
+
+    // 1. Update all static text labels
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = guj ? el.dataset.gu : el.dataset.en;
+    });
+    document.querySelectorAll('[data-en-html]').forEach(el => {
+      el.innerHTML = guj ? el.dataset.guHtml : el.dataset.enHtml;
+    });
+
+    // 2. Update placeholders
+    document.querySelectorAll('[data-ph-en]').forEach(el => {
+      el.placeholder = guj ? el.dataset.phGu : el.dataset.phEn;
+    });
+
+    // 3. Convert digits in Invoice No., Date, Flat GST, and all table numeric inputs
+    const digitInputs = document.querySelectorAll('#invNo, #invDate, #flatGstInput, .len-in, .wid-in, .pcs-in, .kota-qty-in, .rate-in, .gst-total-in');
+    digitInputs.forEach(inp => {
+      if (inp.value) {
+        inp.value = guj ? toGujDigits(inp.value) : toAsciiDigits(inp.value);
+      }
+    });
+
+    // 4. Convert Name, City, Granite Name inputs between English & Gujarati
+    document.querySelectorAll('.text-translit, .granite-name-in').forEach(inp => {
+      if (guj) {
+        if (/[a-zA-Z]/.test(inp.value)) {
+          inp.dataset.enVal = inp.value;
+          inp.value = enToGujText(inp.value);
+        } else if (/[0-9]/.test(inp.value)) {
+          inp.value = toGujDigits(inp.value);
+        }
+      } else {
+        if (inp.dataset.enVal) {
+          inp.value = inp.dataset.enVal;
+        } else {
+          inp.value = toAsciiDigits(inp.value);
+        }
+      }
+    });
+
+    // 5. Update dropdown option text & unit tags & placeholders inside table rows
+    document.querySelectorAll('#itemsBody tr').forEach(tr => {
+      const sel = tr.querySelector('.item-type');
+      Array.from(sel.options).forEach(opt => {
+        opt.textContent = getItemLabel(opt.value);
+      });
+      const customIn = tr.querySelector('.granite-name-in');
+      if (customIn) {
+        if (sel.value === 'MARBLE') {
+          customIn.placeholder = guj ? 'માર્બલનું નામ લખો...' : 'Marble ka naam likhein...';
+        } else {
+          customIn.placeholder = guj ? 'ગ્રેનાઈટનું નામ લખો...' : 'Granite ka naam likhein...';
+        }
+      }
+      const isRunning = (sel.value === 'DHAAR POLISHING' || sel.value === 'MOLDING');
+      const lenIn = tr.querySelector('.len-in');
+      const widIn = tr.querySelector('.wid-in');
+      if (lenIn) lenIn.placeholder = isRunning ? (guj ? 'ફૂટ' : 'Feet') : (guj ? 'લં.' : 'L');
+      if (widIn) widIn.placeholder = guj ? 'પ.' : 'W';
+      const unitTag = tr.querySelector('.qty-unit-tag');
+      if (unitTag) unitTag.textContent = getUnitLabel('SQF');
+    });
+
+    syncMeta();
+    recalcAll();
+  }
+
+  function prepareAndPrint() {
+    // Ensure any pending English words in Gujarati mode are converted before print
+    if (isGuj()) {
+      document.querySelectorAll('.text-translit, .granite-name-in').forEach(inp => onTextFieldBlur(inp));
+    }
+    syncMeta();
+    recalcAll();
+    window.print();
+  }
+
+  // Remember last entered Granite and Marble names until changed by user
+  let lastGraniteName = '';
+  let lastMarbleName = '';
+
+  // Set today's date in DD/MM/YYYY
+  (function initDate() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    const formatted = `${dd}/${mm}/${yyyy}`;
+    document.getElementById('invDate').value = formatted;
+    syncMeta();
+  })();
+
+  function syncMeta() {
+    const guj = isGuj();
+    const invVal = document.getElementById('invNo').value;
+    const dateVal = document.getElementById('invDate').value;
+    const nameVal = document.getElementById('custName').value;
+    const cityVal = document.getElementById('custCity').value;
+
+    document.getElementById('p_invNo').textContent = fmtDigits(invVal);
+    document.getElementById('p_invDate').textContent = fmtDigits(dateVal);
+    document.getElementById('p_custName').textContent = guj ? enToGujText(nameVal) : nameVal;
+    document.getElementById('p_custCity').textContent = guj ? enToGujText(cityVal) : cityVal;
+  }
+
+  function toggleGstMode() {
+    const isRowWise = document.getElementById('rowGstToggle').checked;
+    const flatRow = document.getElementById('flatGstRow');
+
+    if (isRowWise) {
+      document.body.classList.remove('flat-gst-mode');
+      document.body.classList.add('row-gst-mode');
+      flatRow.style.display = 'none';
+    } else {
+      document.body.classList.remove('row-gst-mode');
+      document.body.classList.add('flat-gst-mode');
+      flatRow.style.display = 'table-row';
+    }
+    recalcAll();
+  }
+
+  // Rounding Logic (Hidden from Bill Display)
+  function roundMarbleGranite(val) {
+    if (!val || val <= 0) return 0;
+    return Math.ceil(val / 3) * 3;
+  }
+
+  // Kota Stone Length slabs:
+  // 0 to 2 -> 3, 3 to 5 -> 6, 6 to 11 -> 12, 12 to 17 -> 18, 18 to 23 -> 24, 24 to 29 -> 30, 30 to 35 -> 36, 36 to 41 -> 42... (+6 steps)
+  function roundKotaLength(val) {
+    if (!val || val <= 0) return 0;
+    if (val <= 2) return 3;
+    return Math.ceil((val + 0.0001) / 6) * 6;
+  }
+
+  // Kota Stone Width slabs:
+  // 0 to 3 -> 3, 4 to 5 -> 6, 6 to 11 -> 12, 12 to 14 -> 15, 15 to 17 -> 18, 18 to 23 -> 24, 24 to 29 -> 30, 30 to 35 -> 36, 36 to 41 -> 42, 42 to 47 -> 48, 48 to 53 -> 54... (+6 steps)
+  function roundKotaWidth(val) {
+    if (!val || val <= 0) return 0;
+    if (val <= 3) return 3;
+    if (val <= 5) return 6;
+    if (val <= 11) return 12;
+    if (val <= 14) return 15;
+    if (val <= 17) return 18;
+    return Math.ceil((val + 0.0001) / 6) * 6;
+  }
+
+  let rowCounter = 0;
+
+  function getCategoryGroupRank(type) {
+    if (type === 'KOTA STONE') return 1;
+    if (type === 'GRANITE') return 2;
+    if (type === 'MARBLE') return 3;
+    if (type === 'DHAAR POLISHING') return 4;
+    if (type === 'MOLDING') return 5;
+    return 99;
+  }
+
+  function groupRowsByCategory(focusTarget = null) {
+    const tbody = document.getElementById('itemsBody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    if (rows.length <= 1) return;
+
+    const activeEl = focusTarget || document.activeElement;
+    let selStart = null;
+    let selEnd = null;
+    if (activeEl && typeof activeEl.selectionStart === 'number') {
+      try {
+        selStart = activeEl.selectionStart;
+        selEnd = activeEl.selectionEnd;
+      } catch (e) {}
+    }
+
+    const sorted = rows
+      .map((tr, index) => ({
+        tr,
+        rank: getCategoryGroupRank(tr.querySelector('.item-type').value),
+        index
+      }))
+      .sort((a, b) => (a.rank - b.rank) || (a.index - b.index));
+
+    const needsReorder = sorted.some((item, idx) => item.tr !== rows[idx]);
+    if (needsReorder) {
+      sorted.forEach(item => tbody.appendChild(item.tr));
+      if (activeEl && document.body.contains(activeEl)) {
+        activeEl.focus();
+        if (selStart !== null && typeof activeEl.setSelectionRange === 'function') {
+          try {
+            activeEl.setSelectionRange(selStart, selEnd);
+          } catch (e) {}
+        }
+      }
+    }
+  }
+
+  function addRow(defaultType = 'MARBLE', shouldFocus = false) {
+    rowCounter++;
+    const guj = isGuj();
+    const tbody = document.getElementById('itemsBody');
+    const tr = document.createElement('tr');
+    tr.dataset.id = rowCounter;
+    tr.dataset.manualQty = 'false';
+
+    const isRunning = (defaultType === 'DHAAR POLISHING' || defaultType === 'MOLDING');
+    const isGranite = (defaultType === 'GRANITE');
+    const isMarble = (defaultType === 'MARBLE');
+    const isCustomStone = (isGranite || isMarble);
+    const isKota = (defaultType === 'KOTA STONE');
+
+    let initialCustomVal = '';
+    if (isGranite && lastGraniteName) {
+      initialCustomVal = guj ? enToGujText(lastGraniteName) : lastGraniteName;
+    } else if (isMarble && lastMarbleName) {
+      initialCustomVal = guj ? enToGujText(lastMarbleName) : lastMarbleName;
+    }
+
+    const customPlaceholder = isMarble
+      ? (guj ? 'માર્બલનું નામ લખો...' : 'Marble ka naam likhein...')
+      : (guj ? 'ગ્રેનાઈટનું નામ લખો...' : 'Granite ka naam likhein...');
+
+    const initialPcs = fmtDigits('1');
+
+    tr.innerHTML = `
+      <td class="text-center font-bold sr-cell">${fmtDigits('1')}</td>
+      <td>
+        <input type="text" class="cell-input no-print granite-input granite-name-in" value="${initialCustomVal.replace(/"/g, '&quot;')}" placeholder="${customPlaceholder}" style="${isCustomStone ? '' : 'display:none;'}" oninput="onCustomStoneNameInput(this)" onblur="onCustomStoneNameBlur(this)" />
+        <select class="cell-select no-print item-type" onchange="onTypeChange(this)">
+          <option value="MARBLE" ${defaultType === 'MARBLE' ? 'selected' : ''}>${getItemLabel('MARBLE')}</option>
+          <option value="GRANITE" ${defaultType === 'GRANITE' ? 'selected' : ''}>${getItemLabel('GRANITE')}</option>
+          <option value="KOTA STONE" ${defaultType === 'KOTA STONE' ? 'selected' : ''}>${getItemLabel('KOTA STONE')}</option>
+          <option value="DHAAR POLISHING" ${defaultType === 'DHAAR POLISHING' ? 'selected' : ''}>${getItemLabel('DHAAR POLISHING')}</option>
+          <option value="MOLDING" ${defaultType === 'MOLDING' ? 'selected' : ''}>${getItemLabel('MOLDING')}</option>
+        </select>
+        <span class="print-only font-bold p-type">${getItemLabel(defaultType)}</span>
+      </td>
+      <td class="text-center">
+        <div class="size-inputs no-print">
+          <input type="text" inputmode="decimal" class="cell-input len-in" placeholder="${isRunning ? (guj ? 'ફૂટ' : 'Feet') : (guj ? 'લં.' : 'L')}" oninput="onDimensionChange(this)" />
+          <span class="x-sep" style="${isRunning ? 'display:none;' : ''}">×</span>
+          <input type="text" inputmode="decimal" class="cell-input wid-in" placeholder="${guj ? 'પ.' : 'W'}" style="${isRunning ? 'display:none;' : ''}" oninput="onDimensionChange(this)" />
+        </div>
+        <span class="print-only p-size"></span>
+      </td>
+      <td class="text-center">
+        <input type="text" inputmode="numeric" value="${initialPcs}" class="cell-input center-input no-print pcs-in" style="${isRunning ? 'display:none;' : ''}" oninput="onDimensionChange(this)" />
+        <span class="print-only p-pcs">${isRunning ? '' : initialPcs}</span>
+      </td>
+      <td class="text-right font-bold qty-cell">
+        <span class="screen-only auto-qty-span" style="${isKota ? 'display:none;' : ''}"></span>
+        <div class="qty-edit-wrap no-print kota-qty-wrap" style="${isKota ? '' : 'display:none;'}">
+          <input type="text" inputmode="decimal" class="cell-input kota-qty-in" placeholder="" oninput="onKotaQtyManualInput(this)" />
+          <span class="qty-unit-tag">${getUnitLabel('SQF')}</span>
+        </div>
+        <span class="print-only p-qty"></span>
+      </td>
+      <td class="text-right">
+        <input type="text" inputmode="decimal" value="" placeholder="" class="cell-input num-input no-print rate-in" oninput="onDigitFieldInput(this); recalcAll();" />
+        <span class="print-only p-rate"></span>
+      </td>
+      <td class="text-right font-bold taxable-cell"></td>
+
+      <td class="text-center screen-only row-gst-col">
+        <input type="text" inputmode="decimal" value="" placeholder="" class="cell-input center-input gst-total-in" oninput="onDigitFieldInput(this); recalcAll();" />
+      </td>
+      <td class="text-right screen-only row-gst-col row-gst-amt-cell"></td>
+
+      <td class="text-center print-only row-gst-col sgst-rate-cell"></td>
+      <td class="text-right print-only row-gst-col sgst-amt-cell"></td>
+      <td class="text-center print-only row-gst-col cgst-rate-cell"></td>
+      <td class="text-right print-only row-gst-col cgst-amt-cell"></td>
+
+      <td class="text-center screen-only">
+        <button class="del-btn" onclick="deleteRow(this)" title="Remove">X</button>
+      </td>
+    `;
+
+    tbody.appendChild(tr);
+    groupRowsByCategory();
+    recalcAll();
+
+    if (shouldFocus) {
+      if ((isGranite && !lastGraniteName) || (isMarble && !lastMarbleName)) {
+        const gBox = tr.querySelector('.granite-name-in');
+        if (gBox) gBox.focus();
+      } else {
+        const lenBox = tr.querySelector('.len-in');
+        if (lenBox) lenBox.focus();
+      }
+    }
+  }
+
+  function onCustomStoneNameInput(inputEl) {
+    onTextFieldInput(inputEl);
+    const type = inputEl.closest('tr').querySelector('.item-type').value;
+    if (type === 'GRANITE') lastGraniteName = inputEl.value;
+    else if (type === 'MARBLE') lastMarbleName = inputEl.value;
+    recalcAll();
+  }
+
+  function onCustomStoneNameBlur(inputEl) {
+    onTextFieldBlur(inputEl);
+    const type = inputEl.closest('tr').querySelector('.item-type').value;
+    if (type === 'GRANITE') lastGraniteName = inputEl.value;
+    else if (type === 'MARBLE') lastMarbleName = inputEl.value;
+    recalcAll();
+  }
+
+  function onDimensionChange(inputEl) {
+    onDigitFieldInput(inputEl);
+    const tr = inputEl.closest('tr');
+    tr.dataset.manualQty = 'false';
+    recalcAll();
+  }
+
+  function onKotaQtyManualInput(inputEl) {
+    onDigitFieldInput(inputEl);
+    const tr = inputEl.closest('tr');
+    tr.dataset.manualQty = inputEl.value.trim() === '' ? 'false' : 'true';
+    recalcAll();
+  }
+
+  function onTypeChange(selectEl) {
+    const tr = selectEl.closest('tr');
+    const type = selectEl.value;
+    const guj = isGuj();
+    const isRunning = (type === 'DHAAR POLISHING' || type === 'MOLDING');
+    const isGranite = (type === 'GRANITE');
+    const isMarble = (type === 'MARBLE');
+    const isKota = (type === 'KOTA STONE');
+    const lenInput = tr.querySelector('.len-in');
+    const widInput = tr.querySelector('.wid-in');
+    const xSep = tr.querySelector('.x-sep');
+    const pcsInput = tr.querySelector('.pcs-in');
+    const customInput = tr.querySelector('.granite-name-in');
+    const autoQtySpan = tr.querySelector('.auto-qty-span');
+    const kotaQtyWrap = tr.querySelector('.kota-qty-wrap');
+
+    tr.dataset.manualQty = 'false';
+
+    if (isRunning) {
+      lenInput.placeholder = guj ? 'ફૂટ' : 'Feet';
+      widInput.style.display = 'none';
+      xSep.style.display = 'none';
+      pcsInput.style.display = 'none';
+    } else {
+      lenInput.placeholder = guj ? 'લં.' : 'L';
+      widInput.style.display = 'inline-block';
+      xSep.style.display = 'inline';
+      pcsInput.style.display = 'inline-block';
+    }
+
+    if (isKota) {
+      autoQtySpan.style.display = 'none';
+      kotaQtyWrap.style.display = 'flex';
+    } else {
+      autoQtySpan.style.display = 'inline';
+      kotaQtyWrap.style.display = 'none';
+    }
+
+    if (isGranite) {
+      customInput.style.display = 'block';
+      customInput.placeholder = guj ? 'ગ્રેનાઈટનું નામ લખો...' : 'Granite ka naam likhein...';
+      customInput.value = lastGraniteName ? (guj ? enToGujText(lastGraniteName) : lastGraniteName) : '';
+      groupRowsByCategory(customInput.value ? selectEl : customInput);
+      if (!customInput.value) customInput.focus();
+    } else if (isMarble) {
+      customInput.style.display = 'block';
+      customInput.placeholder = guj ? 'માર્બલનું નામ લખો...' : 'Marble ka naam likhein...';
+      customInput.value = lastMarbleName ? (guj ? enToGujText(lastMarbleName) : lastMarbleName) : '';
+      groupRowsByCategory(customInput.value ? selectEl : customInput);
+      if (!customInput.value) customInput.focus();
+    } else {
+      customInput.style.display = 'none';
+      groupRowsByCategory(selectEl);
+    }
+
+    recalcAll();
+  }
+
+  function deleteRow(btn) {
+    btn.closest('tr').remove();
+    recalcAll();
+  }
+
+  function clearAllRows() {
+    document.getElementById('itemsBody').innerHTML = '';
+    addRow('KOTA STONE');
+  }
+
+  function formatHalfPct(halfVal) {
+    if (!halfVal || halfVal <= 0) return '';
+    return `${parseFloat(halfVal.toFixed(2))}%`;
+  }
+
+  function blankIfZero(val, decimals = 2) {
+    if (!val || Math.abs(val) < 0.0001) return '';
+    return val.toFixed(decimals);
+  }
+
+  function blankMoneyIfZero(val) {
+    if (!val || Math.abs(val) < 0.005) return '';
+    return val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function recalcAll() {
+    const guj = isGuj();
+    const isRowWise = document.getElementById('rowGstToggle').checked;
+    const rows = document.querySelectorAll('#itemsBody tr');
+    let totPcs = 0;
+    let totSqf = 0;
+    let totRft = 0;
+    let totTaxable = 0;
+    let totSgst = 0;
+    let totCgst = 0;
+    const activeHalfRates = [];
+
+    const catStats = {
+      KOTA:    { label: guj ? 'કુલ કોટા સ્ટોન' : 'Total Kota Stone',       pcs: 0, qty: 0, unit: 'SQF',  amt: 0, gst: 0, sgst: 0, cgst: 0, hasData: false },
+      MARBLE:  { label: guj ? 'કુલ માર્બલ' : 'Total Marble',                 pcs: 0, qty: 0, unit: 'SQF',  amt: 0, gst: 0, sgst: 0, cgst: 0, hasData: false },
+      GRANITE: { label: guj ? 'કુલ ગ્રેનાઈટ' : 'Total Granite',              pcs: 0, qty: 0, unit: 'SQF',  amt: 0, gst: 0, sgst: 0, cgst: 0, hasData: false },
+      DHAAR:   { label: guj ? 'કુલ ધાર પોલિશિંગ' : 'Total Dhaar Polishing',  pcs: 0, qty: 0, unit: 'R.FT', amt: 0, gst: 0, sgst: 0, cgst: 0, hasData: false },
+      MOLDING: { label: guj ? 'કુલ મોલ્ડિંગ' : 'Total Molding',              pcs: 0, qty: 0, unit: 'R.FT', amt: 0, gst: 0, sgst: 0, cgst: 0, hasData: false }
+    };
+
+    rows.forEach((tr, idx) => {
+      tr.querySelector('.sr-cell').textContent = fmtDigits(idx + 1);
+
+      const type = tr.querySelector('.item-type').value;
+      const customGranite = (tr.querySelector('.granite-name-in').value || '').trim();
+      const rawL = parseNum(tr.querySelector('.len-in').value);
+      const rawW = parseNum(tr.querySelector('.wid-in').value);
+      const pcs = parseNum(tr.querySelector('.pcs-in').value);
+      const rate = parseNum(tr.querySelector('.rate-in').value);
+      const totalGstPct = parseNum(tr.querySelector('.gst-total-in').value);
+
+      const halfGstPct = totalGstPct / 2;
+
+      const isRunning = (type === 'DHAAR POLISHING' || type === 'MOLDING');
+      const isKota = (type === 'KOTA STONE');
+      const kotaQtyInput = tr.querySelector('.kota-qty-in');
+      const autoQtySpan = tr.querySelector('.auto-qty-span');
+      const printQtySpan = tr.querySelector('.p-qty');
+
+      let qty = 0;
+      let unit = 'SQF';
+      let displaySize = '';
+
+      if (isRunning) {
+        unit = 'R.FT';
+        qty = rawL;
+        displaySize = rawL > 0 ? `${rawL} ${getUnitLabel('FT')}` : '';
+        totRft += qty;
+        const qtyStr = qty > 0 ? fmtDigits(`${qty.toFixed(3)} ${getUnitLabel(unit)}`) : '';
+        autoQtySpan.textContent = qtyStr;
+        printQtySpan.textContent = qtyStr;
+        tr.querySelector('.p-pcs').textContent = '';
+      } else if (isKota) {
+        unit = 'SQF';
+        if (tr.dataset.manualQty === 'true') {
+          qty = parseNum(kotaQtyInput.value);
+        } else {
+          const calcL = roundKotaLength(rawL);
+          const calcW = roundKotaWidth(rawW);
+          qty = ((calcL * calcW) / 144) * pcs;
+          kotaQtyInput.value = qty > 0 ? fmtDigits(qty.toFixed(3)) : '';
+        }
+        if (rawL > 0 || rawW > 0) {
+          displaySize = `${rawL} X ${rawW}`;
+        }
+        totSqf += qty;
+        totPcs += pcs;
+        printQtySpan.textContent = qty > 0 ? fmtDigits(`${qty.toFixed(3)} ${getUnitLabel(unit)}`) : '';
+        tr.querySelector('.p-pcs').textContent = pcs > 0 ? fmtDigits(pcs) : '';
+      } else {
+        unit = 'SQF';
+        const calcL = roundMarbleGranite(rawL);
+        const calcW = roundMarbleGranite(rawW);
+        qty = ((calcL * calcW) / 144) * pcs;
+        if (rawL > 0 || rawW > 0) {
+          displaySize = `${rawL} X ${rawW}`;
+        }
+        totSqf += qty;
+        totPcs += pcs;
+        const qtyStr = qty > 0 ? fmtDigits(`${qty.toFixed(3)} ${getUnitLabel(unit)}`) : '';
+        autoQtySpan.textContent = qtyStr;
+        printQtySpan.textContent = qtyStr;
+        tr.querySelector('.p-pcs').textContent = pcs > 0 ? fmtDigits(pcs) : '';
+      }
+
+      const taxable = qty * rate;
+      const sgstAmt = taxable * (halfGstPct / 100);
+      const cgstAmt = taxable * (halfGstPct / 100);
+      const rowTotalGst = sgstAmt + cgstAmt;
+
+      totTaxable += taxable;
+      totSgst += sgstAmt;
+      totCgst += cgstAmt;
+
+      let catKey = 'MARBLE';
+      if (type === 'KOTA STONE') catKey = 'KOTA';
+      else if (type === 'GRANITE') catKey = 'GRANITE';
+      else if (type === 'DHAAR POLISHING') catKey = 'DHAAR';
+      else if (type === 'MOLDING') catKey = 'MOLDING';
+
+      if (qty > 0 || taxable > 0) {
+        catStats[catKey].hasData = true;
+        if (!isRunning) catStats[catKey].pcs += pcs;
+        catStats[catKey].qty += qty;
+        catStats[catKey].amt += taxable;
+        catStats[catKey].gst += rowTotalGst;
+        catStats[catKey].sgst += sgstAmt;
+        catStats[catKey].cgst += cgstAmt;
+      }
+
+      // Print label for Particulars (custom name before GRANITE or MARBLE)
+      let printParticulars = getItemLabel(type);
+      if (type === 'GRANITE' || type === 'MARBLE') {
+        if (customGranite) {
+          const stoneName = guj ? enToGujText(customGranite) : customGranite.toUpperCase();
+          printParticulars = `${stoneName} ${getItemLabel(type)}`;
+        } else {
+          printParticulars = getItemLabel(type);
+        }
+      }
+
+      tr.querySelector('.p-type').textContent = printParticulars;
+      tr.querySelector('.p-size').textContent = fmtDigits(displaySize);
+      tr.querySelector('.p-rate').textContent = fmtDigits(blankIfZero(rate, 2));
+      tr.querySelector('.taxable-cell').textContent = fmtDigits(blankIfZero(taxable, 2));
+      tr.querySelector('.row-gst-amt-cell').textContent = fmtDigits(blankIfZero(rowTotalGst, 2));
+
+      const halfLabel = formatHalfPct(halfGstPct);
+      if (halfLabel && !activeHalfRates.includes(halfLabel)) {
+        activeHalfRates.push(halfLabel);
+      }
+
+      tr.querySelector('.sgst-rate-cell').textContent = fmtDigits(halfLabel);
+      tr.querySelector('.sgst-amt-cell').textContent = fmtDigits(blankIfZero(sgstAmt, 2));
+      tr.querySelector('.cgst-rate-cell').textContent = fmtDigits(halfLabel);
+      tr.querySelector('.cgst-amt-cell').textContent = fmtDigits(blankIfZero(cgstAmt, 2));
+    });
+
+    const summaryHalfText = activeHalfRates.length > 0 ? fmtDigits(`@ ${activeHalfRates.join(' + ')}`) : '';
+    document.getElementById('sgstSummaryPct').textContent = summaryHalfText;
+    document.getElementById('cgstSummaryPct').textContent = summaryHalfText;
+
+    let grandTotal = 0;
+    const flatRow = document.getElementById('flatGstRow');
+    const beforeTaxRow = document.getElementById('beforeTaxRow');
+
+    if (isRowWise) {
+      grandTotal = totTaxable + totSgst + totCgst;
+      flatRow.classList.remove('hide-on-print');
+      beforeTaxRow.classList.remove('hide-on-print');
+    } else {
+      const flatPct = parseNum(document.getElementById('flatGstInput').value);
+      const flatGstAmount = totTaxable * (flatPct / 100);
+      document.getElementById('flatGstAmt').textContent = fmtDigits(blankMoneyIfZero(flatGstAmount));
+      document.getElementById('p_flatGstPct').textContent = flatPct > 0 ? fmtDigits(`@ ${flatPct}%`) : '';
+      if (flatPct <= 0 || flatGstAmount <= 0) {
+        flatRow.classList.add('hide-on-print');
+        beforeTaxRow.classList.add('hide-on-print');
+      } else {
+        flatRow.classList.remove('hide-on-print');
+        beforeTaxRow.classList.remove('hide-on-print');
+      }
+      grandTotal = totTaxable + flatGstAmount;
+    }
+
+    const itemsFoot = document.getElementById('itemsFoot');
+    const activeCats = Object.values(catStats).filter(c => c.hasData);
+
+    if (activeCats.length > 0) {
+      let footHtml = '';
+
+      activeCats.forEach(c => {
+        const pcsText = c.pcs > 0 ? fmtDigits(c.pcs) : '';
+        const qtyText = c.qty > 0 ? fmtDigits(`${c.qty.toFixed(3)} ${getUnitLabel(c.unit)}`) : '';
+        const amtText = fmtDigits(blankIfZero(c.amt, 2));
+        const gstText = fmtDigits(blankIfZero(c.gst, 2));
+        const sgstText = fmtDigits(blankIfZero(c.sgst, 2));
+        const cgstText = fmtDigits(blankIfZero(c.cgst, 2));
+
+        footHtml += `
+          <tr class="cat-subtotal-row">
+            <td colspan="3" class="text-right">${c.label} :</td>
+            <td class="text-center">${pcsText}</td>
+            <td class="text-right">${qtyText}</td>
+            <td></td>
+            <td class="text-right">${amtText}</td>
+            <td class="screen-only row-gst-col"></td>
+            <td class="text-right screen-only row-gst-col">${gstText}</td>
+            <td class="print-only row-gst-col"></td>
+            <td class="text-right print-only row-gst-col">${sgstText}</td>
+            <td class="print-only row-gst-col"></td>
+            <td class="text-right print-only row-gst-col">${cgstText}</td>
+            <td class="screen-only"></td>
+          </tr>
+        `;
+      });
+
+      const totQtyParts = [];
+      if (totSqf > 0) totQtyParts.push(fmtDigits(`${totSqf.toFixed(3)} ${getUnitLabel('SQF')}`));
+      if (totRft > 0) totQtyParts.push(fmtDigits(`${totRft.toFixed(3)} ${getUnitLabel('R.FT')}`));
+
+      footHtml += `
+        <tr class="main-total-row">
+          <td colspan="3" class="text-right">${guj ? 'કુલ :' : 'TOTAL :'}</td>
+          <td class="text-center">${totPcs > 0 ? fmtDigits(totPcs) : ''}</td>
+          <td class="text-right">${totQtyParts.join('<br>')}</td>
+          <td></td>
+          <td class="text-right">${fmtDigits(blankIfZero(totTaxable, 2))}</td>
+          <td class="screen-only row-gst-col"></td>
+          <td class="text-right screen-only row-gst-col">${fmtDigits(blankIfZero(totSgst + totCgst, 2))}</td>
+          <td class="print-only row-gst-col"></td>
+          <td class="text-right print-only row-gst-col">${fmtDigits(blankIfZero(totSgst, 2))}</td>
+          <td class="print-only row-gst-col"></td>
+          <td class="text-right print-only row-gst-col">${fmtDigits(blankIfZero(totCgst, 2))}</td>
+          <td class="screen-only"></td>
+        </tr>
+      `;
+
+      itemsFoot.innerHTML = footHtml;
+    } else {
+      itemsFoot.innerHTML = '';
+    }
+
+    const roundedGrandTotal = Math.round(grandTotal);
+
+    document.getElementById('totTaxable').textContent = fmtDigits(blankMoneyIfZero(totTaxable));
+    document.getElementById('totGstScreen').textContent = fmtDigits(blankMoneyIfZero(totSgst + totCgst));
+    document.getElementById('totSgst').textContent = fmtDigits(blankMoneyIfZero(totSgst));
+    document.getElementById('totCgst').textContent = fmtDigits(blankMoneyIfZero(totCgst));
+    document.getElementById('grandTotal').textContent = roundedGrandTotal > 0 ? fmtDigits(roundedGrandTotal.toLocaleString('en-IN')) : '';
+    document.getElementById('amountInWords').textContent = roundedGrandTotal > 0
+      ? (guj ? numberToGujaratiWords(roundedGrandTotal) : numberToIndianWords(roundedGrandTotal))
+      : '';
+  }
+
+  // English Indian Rupees Number to Words Converter
+  function numberToIndianWords(amount) {
+    if (isNaN(amount) || amount <= 0) return '';
+
+    const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+      'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+    const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+    function twoDigits(n) {
+      if (n < 20) return ones[n];
+      return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+    }
+
+    function threeDigits(n) {
+      let str = '';
+      if (Math.floor(n / 100) > 0) {
+        str += ones[Math.floor(n / 100)] + ' Hundred';
+        if (n % 100 > 0) str += ' ';
+      }
+      if (n % 100 > 0) {
+        str += twoDigits(n % 100);
+      }
+      return str;
+    }
+
+    const whole = Math.floor(amount);
+    let words = '';
+    const crore = Math.floor(whole / 10000000);
+    const lakh = Math.floor((whole % 10000000) / 100000);
+    const thousand = Math.floor((whole % 100000) / 1000);
+    const remainder = whole % 1000;
+
+    if (crore > 0) words += threeDigits(crore) + ' Crore ';
+    if (lakh > 0) words += twoDigits(lakh) + ' Lakh ';
+    if (thousand > 0) words += twoDigits(thousand) + ' Thousand ';
+    if (remainder > 0) words += threeDigits(remainder);
+
+    return words.trim() + ' Rupees Only';
+  }
+
+  // Gujarati Indian Rupees Number to Words Converter (0 to 99 Crore+)
+  function numberToGujaratiWords(amount) {
+    if (isNaN(amount) || amount <= 0) return '';
+
+    const gujNums = [
+      '', 'એક', 'બે', 'ત્રણ', 'ચાર', 'પાંચ', 'છ', 'સાત', 'આઠ', 'નવ',
+      'દસ', 'અગિયાર', 'બાર', 'તેર', 'ચૌદ', 'પંદર', 'સોળ', 'સત્તર', 'અઢાર', 'ઓગણીસ',
+      'વીસ', 'એકવીસ', 'બાવીસ', 'ત્રેવીસ', 'ચોવીસ', 'પચ્ચીસ', 'છવ્વીસ', 'સત્તાવીસ', 'અઠ્ઠાવીસ', 'ઓગણત્રીસ',
+      'ત્રીસ', 'એકત્રીસ', 'બત્રીસ', 'તેત્રીસ', 'ચોત્રીસ', 'પાંત્રીસ', 'છત્રીસ', 'સાડત્રીસ', 'આડત્રીસ', 'ઓગણચાલીસ',
+      'ચાલીસ', 'એકતાલીસ', 'બેતાલીસ', 'તેતાલીસ', 'ચુમાલીસ', 'પિસ્તાલીસ', 'છેતાલીસ', 'સુડતાલીસ', 'અડતાલીસ', 'ઓગણપચાસ',
+      'પચાસ', 'એકાવન', 'બાવન', 'ત્રેપન', 'ચોપન', 'પંચાવન', 'છપ્પન', 'સત્તાવન', 'અઠ્ઠાવન', 'ઓગણસાઠ',
+      'સાઠ', 'એકસઠ', 'બાસઠ', 'ત્રેસઠ', 'ચોસઠ', 'પાંસઠ', 'છાસઠ', 'સડસઠ', 'અડસઠ', 'ઓગણસિત્તેર',
+      'સિત્તેર', 'એકોતેર', 'બોતેર', 'તોતેર', 'ચુમોતેર', 'પંચોતેર', 'છોતેર', 'સિત્યોતેર', 'ઇઠ્યોતેર', 'ઓગણાએંસી',
+      'એંસી', 'એક્યાસી', 'બ્યાસી', 'ત્યાસી', 'ચોરાસી', 'પંચાસી', 'છ્યાસી', 'સિત્યાસી', 'અઠ્યાસી', 'નેવ્યાસી',
+      'નેવું', 'એકાણું', 'બાણું', 'ત્રાણું', 'ચોરાણું', 'પંચાણું', 'છન્નું', 'સત્તાણું', 'અઠ્ઠાણું', 'નવ્વાણું'
+    ];
+
+    function threeDigitsGuj(n) {
+      let str = '';
+      if (Math.floor(n / 100) > 0) {
+        str += gujNums[Math.floor(n / 100)] + ' સો';
+        if (n % 100 > 0) str += ' ';
+      }
+      if (n % 100 > 0) {
+        str += gujNums[n % 100];
+      }
+      return str;
+    }
+
+    const whole = Math.floor(amount);
+    let words = '';
+    const crore = Math.floor(whole / 10000000);
+    const lakh = Math.floor((whole % 10000000) / 100000);
+    const thousand = Math.floor((whole % 100000) / 1000);
+    const remainder = whole % 1000;
+
+    if (crore > 0) words += threeDigitsGuj(crore) + ' કરોડ ';
+    if (lakh > 0) words += gujNums[lakh] + ' લાખ ';
+    if (thousand > 0) words += gujNums[thousand] + ' હજાર ';
+    if (remainder > 0) words += threeDigitsGuj(remainder);
+
+    return words.trim() + ' રૂપિયા પુરા';
+  }
+
+  function downloadHTML() {
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'DEV-MARBLES-Veraval-Billing.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Initialize with 1 starter row
+  addRow('KOTA STONE');
+</script>
+</body>
+</html>
