@@ -1336,19 +1336,18 @@
   }
 
   // Remember last entered Granite and Marble names until changed by user
-  let lastGraniteName = '';
-  let lastMarbleName = '';
+  var lastGraniteName = '';
+  var lastMarbleName = '';
 
   // Set today's date in DD/MM/YYYY
-  (function initDate() {
+  function setTodayDate() {
     const d = new Date();
     const dd = String(d.getDate()).padStart(2, '0');
     const mm = String(d.getMonth() + 1).padStart(2, '0');
     const yyyy = d.getFullYear();
     const formatted = `${dd}/${mm}/${yyyy}`;
-    document.getElementById('invDate').value = formatted;
-    syncMeta();
-  })();
+    document.getElementById('invDate').value = fmtDigits(formatted);
+  }
 
   function syncMeta() {
     const guj = isGuj();
@@ -1406,7 +1405,7 @@
     return Math.ceil((val + 0.0001) / 6) * 6;
   }
 
-  let rowCounter = 0;
+  var rowCounter = 0;
 
   function getCategoryGroupRank(type) {
     if (type === 'KOTA STONE') return 1;
@@ -1988,9 +1987,9 @@
   // ============================================================
   // AUTO-SAVE BILL HISTORY & LIVE DRAFT ENGINE (LOCAL STORAGE)
   // ============================================================
-  const STORAGE_KEY = 'dev_marbles_saved_bills_v1';
-  const DRAFT_KEY = 'dev_marbles_current_draft_v1';
-  let isRestoringDraft = false;
+  var STORAGE_KEY = 'dev_marbles_saved_bills_v1';
+  var DRAFT_KEY = 'dev_marbles_current_draft_v1';
+  var isRestoringDraft = false;
 
   function saveDraft() {
     if (isRestoringDraft) return;
@@ -2005,7 +2004,7 @@
       const raw = localStorage.getItem(DRAFT_KEY);
       if (!raw) return false;
       const bill = JSON.parse(raw);
-      if (!bill) return false;
+      if (!bill || typeof bill !== 'object') return false;
 
       isRestoringDraft = true;
 
@@ -2316,8 +2315,10 @@
   // Update badge count on language toggle too
   const _origToggleLang = toggleLanguageMode;
   toggleLanguageMode = function() {
-    _origToggleLang();
-    updateSavedCountBadge();
+    try {
+      _origToggleLang();
+      updateSavedCountBadge();
+    } catch (e) {}
   };
 
   // Register Service Worker for 100% Offline Support
@@ -2327,13 +2328,32 @@
     });
   }
 
-  // Initialize: restore last unfinished bill draft if present, else start fresh
-  updateSavedCountBadge();
-  if (!restoreDraft()) {
-    document.getElementById('invNo').value = getNextInvoiceNo();
-    syncMeta();
-    addRow('KOTA STONE');
-  }
+  // Initialize safely: set date, restore last unfinished bill draft if present, else start fresh
+  (function safeInitApp() {
+    try {
+      setTodayDate();
+      updateSavedCountBadge();
+    } catch (e) {}
+
+    let restored = false;
+    try {
+      restored = !!restoreDraft();
+    } catch (e) {
+      isRestoringDraft = false;
+      restored = false;
+    }
+
+    if (!restored) {
+      try {
+        const invEl = document.getElementById('invNo');
+        if (invEl) invEl.value = getNextInvoiceNo();
+        syncMeta();
+        if (document.getElementById('itemsBody').children.length === 0) {
+          addRow('KOTA STONE');
+        }
+      } catch (e) {}
+    }
+  })();
 </script>
 </body>
 </html>
