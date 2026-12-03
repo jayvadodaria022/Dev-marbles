@@ -28,7 +28,8 @@
     font-family: 'Noto Sans Gujarati', 'Shruti', 'Segoe UI', Arial, Helvetica, sans-serif;
     background: #eef1f5;
     color: #111;
-    padding: 16px;
+    padding: 10px;
+    min-width: calc(194mm + 20px);
   }
 
   /* Slim, Clean Single-Row App Bar (Screen Only) */
@@ -2318,6 +2319,13 @@
     _origToggleLang();
     updateSavedCountBadge();
   };
+
+  // Register Service Worker for 100% Offline Support
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 
   // Initialize: restore last unfinished bill draft if present, else start fresh
   updateSavedCountBadge();
