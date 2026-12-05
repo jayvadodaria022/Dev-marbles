@@ -134,10 +134,10 @@
     border-top: 1.5px solid #000;
     border-bottom: 1.5px solid #000;
     text-align: center;
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: 1px;
-    padding: 4px 0;
+    letter-spacing: 1.2px;
+    padding: 5px 0;
     background: #e2e8f0;
   }
 
@@ -810,15 +810,15 @@
       </div>
 
       <!-- Document Title -->
-      <div class="doc-title-bar" data-en="ESTIMATE" data-gu="એસ્ટીમેટ">ESTIMATE</div>
+      <div class="doc-title-bar" data-en="ESTIMATE" data-gu="કાચો અંદાજ">ESTIMATE</div>
 
       <!-- Invoice Details -->
       <div class="meta-box">
         <div class="meta-row-top">
           <div class="meta-field">
-            <span class="meta-label" data-en="Invoice No. :" data-gu="બિલ નં. :">Invoice No. :</span>
-            <input type="text" id="invNo" class="meta-input no-print" value="EST-001" style="width:120px;" oninput="onDigitFieldInput(this); syncMeta();" />
-            <span class="print-only font-bold" id="p_invNo">EST-001</span>
+            <span class="meta-label" data-en="Challan No. :" data-gu="ચલણ નં. :">Challan No. :</span>
+            <input type="text" id="invNo" class="meta-input no-print" value="CH-001" style="width:120px;" oninput="onDigitFieldInput(this); syncMeta();" />
+            <span class="print-only font-bold" id="p_invNo">CH-001</span>
           </div>
           <div class="meta-field">
             <span class="meta-label" data-en="Date :" data-gu="તારીખ :">Date :</span>
@@ -845,29 +845,30 @@
         <table class="bill-table">
           <thead>
             <tr>
-              <th rowspan="2" style="width: 5%;" data-en-html="Sr.<br>No." data-gu-html="ક્રમ">Sr.<br>No.</th>
-              <th rowspan="2" style="width: 21%;" data-en="Particulars" data-gu="વિગત">Particulars</th>
-              <th rowspan="2" style="width: 14%;" data-en="Size (Inch)" data-gu="સાઈઝ (ઇંચ)">Size (Inch)</th>
-              <th rowspan="2" style="width: 6%;" data-en="Pcs." data-gu="નંગ">Pcs.</th>
-              <th rowspan="2" style="width: 11%;" data-en="Qty." data-gu="માપ">Qty.</th>
-              <th rowspan="2" style="width: 9%;" data-en="Rate" data-gu="ભાવ">Rate</th>
-              <th rowspan="2" style="width: 11%;" data-en="Amount" data-gu="રકમ">Amount</th>
+              <th rowspan="2" style="width: 8%;" data-en-html="Challan<br>No." data-gu-html="ચલણ<br>નં.">Challan<br>No.</th>
+              <th rowspan="2" style="width: 9%;" data-en="Date" data-gu="તારીખ">Date</th>
+              <th rowspan="2" style="width: 18%;" data-en="Particulars" data-gu="વિગત">Particulars</th>
+              <th rowspan="2" style="width: 12%;" data-en="Size (Inch)" data-gu="સાઈઝ (ઇંચ)">Size (Inch)</th>
+              <th rowspan="2" style="width: 5%;" data-en="Pcs." data-gu="નંગ">Pcs.</th>
+              <th rowspan="2" style="width: 10%;" data-en="Qty." data-gu="માપ">Qty.</th>
+              <th rowspan="2" style="width: 8%;" data-en="Rate" data-gu="ભાવ">Rate</th>
+              <th rowspan="2" style="width: 10%;" data-en="Amount" data-gu="રકમ">Amount</th>
 
               <!-- SCREEN ONLY (Row-Wise GST Mode): Single GST % Column -->
-              <th rowspan="2" class="screen-only row-gst-col" style="width: 8%;" data-en="GST %" data-gu="જીએસટી %">GST %</th>
-              <th rowspan="2" class="screen-only row-gst-col" style="width: 11%;" data-en-html="GST<br>Amount" data-gu-html="જીએસટી<br>રકમ">GST<br>Amount</th>
+              <th rowspan="2" class="screen-only row-gst-col" style="width: 7%;" data-en="GST %" data-gu="જીએસટી %">GST %</th>
+              <th rowspan="2" class="screen-only row-gst-col" style="width: 9%;" data-en-html="GST<br>Amount" data-gu-html="જીએસટી<br>રકમ">GST<br>Amount</th>
 
               <!-- PRINT / PDF ONLY (Row-Wise GST Mode): Split SGST & CGST Columns -->
-              <th colspan="2" class="print-only row-gst-col" style="width: 11.5%;" data-en="SGST" data-gu="એસજીએસટી">SGST</th>
-              <th colspan="2" class="print-only row-gst-col" style="width: 11.5%;" data-en="CGST" data-gu="સીજીએસટી">CGST</th>
+              <th colspan="2" class="print-only row-gst-col" style="width: 10%;" data-en="SGST" data-gu="એસજીએસટી">SGST</th>
+              <th colspan="2" class="print-only row-gst-col" style="width: 10%;" data-en="CGST" data-gu="સીજીએસટી">CGST</th>
 
               <th rowspan="2" class="screen-only" style="width: 4%;">X</th>
             </tr>
             <tr class="sub-th print-only row-gst-col">
-              <th style="width: 4.5%;" data-en="Rate%" data-gu="દર%">Rate%</th>
-              <th style="width: 7%;" data-en="Amount" data-gu="રકમ">Amount</th>
-              <th style="width: 4.5%;" data-en="Rate%" data-gu="દર%">Rate%</th>
-              <th style="width: 7%;" data-en="Amount" data-gu="રકમ">Amount</th>
+              <th style="width: 4%;" data-en="Rate%" data-gu="દર%">Rate%</th>
+              <th style="width: 6%;" data-en="Amount" data-gu="રકમ">Amount</th>
+              <th style="width: 4%;" data-en="Rate%" data-gu="દર%">Rate%</th>
+              <th style="width: 6%;" data-en="Amount" data-gu="રકમ">Amount</th>
             </tr>
           </thead>
           <tbody id="itemsBody">
@@ -960,7 +961,7 @@
         <button class="modal-close" onclick="closeHistoryModal()">X</button>
       </div>
       <div class="modal-search-bar">
-        <input type="text" id="historySearch" class="modal-search-input" placeholder="Search by Name, City, or Invoice No..." data-ph-en="Search by Name, City, or Invoice No..." data-ph-gu="નામ, શહેર કે બિલ નંબરથી શોધો..." oninput="renderHistoryList()" />
+        <input type="text" id="historySearch" class="modal-search-input" placeholder="Search by Name, City, or Challan No..." data-ph-en="Search by Name, City, or Challan No..." data-ph-gu="નામ, શહેર કે ચલણ નંબરથી શોધો..." oninput="renderHistoryList()" />
       </div>
       <div class="modal-body" id="historyListBody"></div>
     </div>
@@ -1271,7 +1272,7 @@
     });
 
     // 3. Convert digits in Invoice No., Date, Flat GST, and all table numeric inputs
-    const digitInputs = document.querySelectorAll('#invNo, #invDate, #flatGstInput, .len-in, .wid-in, .pcs-in, .kota-qty-in, .rate-in, .gst-total-in');
+    const digitInputs = document.querySelectorAll('#invNo, #invDate, #flatGstInput, .challan-in, .date-in, .len-in, .wid-in, .pcs-in, .kota-qty-in, .rate-in, .gst-total-in');
     digitInputs.forEach(inp => {
       if (inp.value) {
         inp.value = guj ? toGujDigits(inp.value) : toAsciiDigits(inp.value);
@@ -1481,7 +1482,14 @@
     const initialPcs = fmtDigits('1');
 
     tr.innerHTML = `
-      <td class="text-center font-bold sr-cell">${fmtDigits('1')}</td>
+      <td class="text-center">
+        <input type="text" class="cell-input center-input no-print challan-in" placeholder="" oninput="onDigitFieldInput(this); recalcAll();" />
+        <span class="print-only p-challan"></span>
+      </td>
+      <td class="text-center">
+        <input type="text" class="cell-input center-input no-print date-in" placeholder="" oninput="onDigitFieldInput(this); recalcAll();" />
+        <span class="print-only p-date"></span>
+      </td>
       <td>
         <input type="text" class="cell-input no-print granite-input granite-name-in" value="${initialCustomVal.replace(/"/g, '&quot;')}" placeholder="${customPlaceholder}" style="${isCustomStone ? '' : 'display:none;'}" oninput="onCustomStoneNameInput(this)" onblur="onCustomStoneNameBlur(this)" />
         <select class="cell-select no-print item-type" onchange="onTypeChange(this)">
@@ -1683,7 +1691,10 @@
     };
 
     rows.forEach((tr, idx) => {
-      tr.querySelector('.sr-cell').textContent = fmtDigits(idx + 1);
+      const challanVal = (tr.querySelector('.challan-in').value || '').trim();
+      const rowDateVal = (tr.querySelector('.date-in').value || '').trim();
+      tr.querySelector('.p-challan').textContent = fmtDigits(challanVal);
+      tr.querySelector('.p-date').textContent = fmtDigits(rowDateVal);
 
       const type = tr.querySelector('.item-type').value;
       const customGranite = (tr.querySelector('.granite-name-in').value || '').trim();
@@ -1843,7 +1854,7 @@
 
         footHtml += `
           <tr class="cat-subtotal-row">
-            <td colspan="3" class="text-right">${c.label} :</td>
+            <td colspan="4" class="text-right">${c.label} :</td>
             <td class="text-center">${pcsText}</td>
             <td class="text-right">${qtyText}</td>
             <td></td>
@@ -1865,7 +1876,7 @@
 
       footHtml += `
         <tr class="main-total-row">
-          <td colspan="3" class="text-right">${guj ? 'કુલ :' : 'TOTAL :'}</td>
+          <td colspan="4" class="text-right">${guj ? 'કુલ :' : 'TOTAL :'}</td>
           <td class="text-center">${totPcs > 0 ? fmtDigits(totPcs) : ''}</td>
           <td class="text-right">${totQtyParts.join('<br>')}</td>
           <td></td>
@@ -2017,7 +2028,7 @@
       toggleGstMode();
 
       // Fill Header Meta
-      document.getElementById('invNo').value = fmtDigits(bill.invNo || 'EST-001');
+      document.getElementById('invNo').value = fmtDigits(bill.invNo || 'CH-001');
       document.getElementById('invDate').value = fmtDigits(bill.invDate || document.getElementById('invDate').value);
       document.getElementById('custName').value = bill.custName || '';
       document.getElementById('custCity').value = bill.custCity || '';
@@ -2032,7 +2043,9 @@
           addRow(r.type || 'KOTA STONE', false);
           const tr = tbody.lastElementChild;
           if (!tr) return;
-          tr.querySelector('.granite-name-in').value = r.customName || '';
+          tr.querySelector('.challan-in').value = fmtDigits(r.challanNo || '');
+          tr.querySelector('.date-in').value = fmtDigits(r.rowDate || '');
+        tr.querySelector('.granite-name-in').value = r.customName || '';
           tr.querySelector('.len-in').value = fmtDigits(r.len || '');
           tr.querySelector('.wid-in').value = fmtDigits(r.wid || '');
           tr.querySelector('.pcs-in').value = fmtDigits(r.pcs || '1');
@@ -2093,6 +2106,8 @@
     const rows = [];
     document.querySelectorAll('#itemsBody tr').forEach(tr => {
       rows.push({
+        challanNo: toAsciiDigits(tr.querySelector('.challan-in').value || ''),
+        rowDate: toAsciiDigits(tr.querySelector('.date-in').value || ''),
         type: tr.querySelector('.item-type').value,
         customName: tr.querySelector('.granite-name-in').value || '',
         len: toAsciiDigits(tr.querySelector('.len-in').value || ''),
@@ -2109,7 +2124,7 @@
 
     return {
       id: Date.now(),
-      invNo: toAsciiDigits(document.getElementById('invNo').value.trim()) || 'EST-001',
+      invNo: toAsciiDigits(document.getElementById('invNo').value.trim()) || 'CH-001',
       invDate: toAsciiDigits(document.getElementById('invDate').value.trim()),
       custName: document.getElementById('custName').value.trim(),
       custCity: document.getElementById('custCity').value.trim(),
@@ -2223,7 +2238,7 @@
     toggleGstMode();
 
     // Fill Header Meta
-    document.getElementById('invNo').value = fmtDigits(bill.invNo || 'EST-001');
+    document.getElementById('invNo').value = fmtDigits(bill.invNo || 'CH-001');
     document.getElementById('invDate').value = fmtDigits(bill.invDate || '');
     document.getElementById('custName').value = bill.custName || '';
     document.getElementById('custCity').value = bill.custCity || '';
@@ -2238,6 +2253,8 @@
         addRow(r.type || 'KOTA STONE', false);
         const tr = tbody.lastElementChild;
         if (!tr) return;
+        tr.querySelector('.challan-in').value = fmtDigits(r.challanNo || '');
+        tr.querySelector('.date-in').value = fmtDigits(r.rowDate || '');
         tr.querySelector('.granite-name-in').value = r.customName || '';
         tr.querySelector('.len-in').value = fmtDigits(r.len || '');
         tr.querySelector('.wid-in').value = fmtDigits(r.wid || '');
@@ -2295,7 +2312,7 @@
       }
     });
     const nextNum = String(maxNum + 1).padStart(3, '0');
-    return `EST-${nextNum}`;
+    return `CH-${nextNum}`;
   }
 
   function newBill() {
