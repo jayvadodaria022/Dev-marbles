@@ -308,9 +308,22 @@
     background: #eff6ff;
   }
 
+  .particulars-wrap {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+  }
+
   .granite-input {
-    margin-bottom: 3px;
+    flex: 1 1 55%;
+    min-width: 0;
     font-weight: 600;
+  }
+
+  .particulars-wrap .item-type {
+    flex: 1 1 45%;
+    min-width: 0;
   }
 
   .size-inputs {
@@ -1321,9 +1334,9 @@
       const customIn = tr.querySelector('.granite-name-in');
       if (customIn) {
         if (sel.value === 'MARBLE') {
-          customIn.placeholder = guj ? 'માર્બલનું નામ લખો...' : 'Marble ka naam likhein...';
+          customIn.placeholder = guj ? 'નામ...' : 'Naam...';
         } else {
-          customIn.placeholder = guj ? 'ગ્રેનાઈટનું નામ લખો...' : 'Granite ka naam likhein...';
+          customIn.placeholder = guj ? 'નામ...' : 'Naam...';
         }
       }
       const isRunning = (sel.value === 'DHAAR POLISHING' || sel.value === 'MOLDING');
@@ -1491,8 +1504,8 @@
     }
 
     const customPlaceholder = isMarble
-      ? (guj ? 'માર્બલનું નામ લખો...' : 'Marble ka naam likhein...')
-      : (guj ? 'ગ્રેનાઈટનું નામ લખો...' : 'Granite ka naam likhein...');
+      ? (guj ? 'નામ...' : 'Naam...')
+      : (guj ? 'નામ...' : 'Naam...');
 
     const initialPcs = fmtDigits('1');
 
@@ -1506,14 +1519,16 @@
         <span class="print-only p-date"></span>
       </td>
       <td>
-        <input type="text" class="cell-input no-print granite-input granite-name-in" value="${initialCustomVal.replace(/"/g, '&quot;')}" placeholder="${customPlaceholder}" style="${isCustomStone ? '' : 'display:none;'}" oninput="onCustomStoneNameInput(this)" onblur="onCustomStoneNameBlur(this)" />
-        <select class="cell-select no-print item-type" onchange="onTypeChange(this)">
-          <option value="MARBLE" ${defaultType === 'MARBLE' ? 'selected' : ''}>${getItemLabel('MARBLE')}</option>
-          <option value="GRANITE" ${defaultType === 'GRANITE' ? 'selected' : ''}>${getItemLabel('GRANITE')}</option>
-          <option value="KOTA STONE" ${defaultType === 'KOTA STONE' ? 'selected' : ''}>${getItemLabel('KOTA STONE')}</option>
-          <option value="DHAAR POLISHING" ${defaultType === 'DHAAR POLISHING' ? 'selected' : ''}>${getItemLabel('DHAAR POLISHING')}</option>
-          <option value="MOLDING" ${defaultType === 'MOLDING' ? 'selected' : ''}>${getItemLabel('MOLDING')}</option>
-        </select>
+        <div class="particulars-wrap no-print">
+          <input type="text" class="cell-input granite-input granite-name-in" value="${initialCustomVal.replace(/"/g, '&quot;')}" placeholder="${customPlaceholder}" style="${isCustomStone ? '' : 'display:none;'}" oninput="onCustomStoneNameInput(this)" onblur="onCustomStoneNameBlur(this)" />
+          <select class="cell-select item-type" onchange="onTypeChange(this)">
+            <option value="MARBLE" ${defaultType === 'MARBLE' ? 'selected' : ''}>${getItemLabel('MARBLE')}</option>
+            <option value="GRANITE" ${defaultType === 'GRANITE' ? 'selected' : ''}>${getItemLabel('GRANITE')}</option>
+            <option value="KOTA STONE" ${defaultType === 'KOTA STONE' ? 'selected' : ''}>${getItemLabel('KOTA STONE')}</option>
+            <option value="DHAAR POLISHING" ${defaultType === 'DHAAR POLISHING' ? 'selected' : ''}>${getItemLabel('DHAAR POLISHING')}</option>
+            <option value="MOLDING" ${defaultType === 'MOLDING' ? 'selected' : ''}>${getItemLabel('MOLDING')}</option>
+          </select>
+        </div>
         <span class="print-only font-bold p-type">${getItemLabel(defaultType)}</span>
       </td>
       <td class="text-center">
@@ -1642,13 +1657,13 @@
 
     if (isGranite) {
       customInput.style.display = 'block';
-      customInput.placeholder = guj ? 'ગ્રેનાઈટનું નામ લખો...' : 'Granite ka naam likhein...';
+      customInput.placeholder = guj ? 'નામ...' : 'Naam...';
       customInput.value = lastGraniteName ? (guj ? enToGujText(lastGraniteName) : lastGraniteName) : '';
       groupRowsByCategory(customInput.value ? selectEl : customInput);
       if (!customInput.value) customInput.focus();
     } else if (isMarble) {
       customInput.style.display = 'block';
-      customInput.placeholder = guj ? 'માર્બલનું નામ લખો...' : 'Marble ka naam likhein...';
+      customInput.placeholder = guj ? 'નામ...' : 'Naam...';
       customInput.value = lastMarbleName ? (guj ? enToGujText(lastMarbleName) : lastMarbleName) : '';
       groupRowsByCategory(customInput.value ? selectEl : customInput);
       if (!customInput.value) customInput.focus();
