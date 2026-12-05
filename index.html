@@ -94,16 +94,16 @@
   .btn-danger { background: #dc2626; color: #fff; }
   .btn-danger:hover { background: #b91c1c; }
 
-  /* A4 Sheet Container */
+  /* A4 Sheet Container (Auto-height so 1-2 items don't leave a huge empty gap) */
   .invoice-sheet {
     width: 194mm;
-    min-height: 278mm;
+    height: auto;
     margin: 0 auto;
     background: #ffffff;
     border: 2px solid #000000;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     box-shadow: 0 6px 20px rgba(0,0,0,0.1);
   }
 
@@ -535,15 +535,15 @@
     }
     .invoice-sheet {
       width: 194mm !important;
-      height: 280mm !important;
-      min-height: 280mm !important;
-      max-height: 280mm !important;
+      height: auto !important;
+      min-height: auto !important;
+      max-height: none !important;
       border: 2px solid #000 !important;
       box-shadow: none !important;
       margin: 0 auto !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
-      overflow: hidden !important;
+      overflow: visible !important;
     }
     .header-box, .doc-title-bar, .meta-box, .bottom-section {
       break-inside: avoid !important;
@@ -822,7 +822,7 @@
           </div>
           <div class="meta-field">
             <span class="meta-label" data-en="Date :" data-gu="તારીખ :">Date :</span>
-            <input type="text" id="invDate" class="meta-input no-print" style="width:110px; text-align:right;" oninput="onDigitFieldInput(this); syncMeta();" />
+            <input type="text" id="invDate" class="meta-input no-print" maxlength="10" placeholder="DD/MM/YYYY" style="width:110px; text-align:right;" oninput="onDateFieldInput(this); syncMeta();" />
             <span class="print-only font-bold" id="p_invDate"></span>
           </div>
         </div>
@@ -845,9 +845,9 @@
         <table class="bill-table">
           <thead>
             <tr>
-              <th rowspan="2" style="width: 8%;" data-en-html="Challan<br>No." data-gu-html="ચલણ<br>નં.">Challan<br>No.</th>
-              <th rowspan="2" style="width: 9%;" data-en="Date" data-gu="તારીખ">Date</th>
-              <th rowspan="2" style="width: 18%;" data-en="Particulars" data-gu="વિગત">Particulars</th>
+              <th rowspan="2" style="width: 6%;" data-en-html="Challan<br>No." data-gu-html="ચલણ<br>નં.">Challan<br>No.</th>
+              <th rowspan="2" style="width: 10%;" data-en="Date" data-gu="તારીખ">Date</th>
+              <th rowspan="2" style="width: 19%;" data-en="Particulars" data-gu="વિગત">Particulars</th>
               <th rowspan="2" style="width: 12%;" data-en="Size (Inch)" data-gu="સાઈઝ (ઇંચ)">Size (Inch)</th>
               <th rowspan="2" style="width: 5%;" data-en="Pcs." data-gu="નંગ">Pcs.</th>
               <th rowspan="2" style="width: 10%;" data-en="Qty." data-gu="માપ">Qty.</th>
@@ -1225,6 +1225,21 @@
     }
   }
 
+  // Auto-format Date: typing 02112026 automatically becomes 02/11/2026 (works in English & Gujarati)
+  function onDateFieldInput(inputEl) {
+    const rawDigits = toAsciiDigits(inputEl.value).replace(/[^0-9]/g, '').slice(0, 8);
+    let formatted = rawDigits;
+    if (rawDigits.length > 4) {
+      formatted = rawDigits.slice(0, 2) + '/' + rawDigits.slice(2, 4) + '/' + rawDigits.slice(4);
+    } else if (rawDigits.length > 2) {
+      formatted = rawDigits.slice(0, 2) + '/' + rawDigits.slice(2);
+    }
+    const finalVal = isGuj() ? toGujDigits(formatted) : formatted;
+    if (inputEl.value !== finalVal) {
+      inputEl.value = finalVal;
+    }
+  }
+
   // Live word-by-word English -> Gujarati transliteration when user presses Space in Gujarati mode
   function onTextFieldInput(inputEl) {
     if (!isGuj()) {
@@ -1487,7 +1502,7 @@
         <span class="print-only p-challan"></span>
       </td>
       <td class="text-center">
-        <input type="text" class="cell-input center-input no-print date-in" placeholder="" oninput="onDigitFieldInput(this); recalcAll();" />
+        <input type="text" class="cell-input center-input no-print date-in" maxlength="10" placeholder="DD/MM/YY" oninput="onDateFieldInput(this); recalcAll();" />
         <span class="print-only p-date"></span>
       </td>
       <td>
